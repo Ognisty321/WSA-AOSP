@@ -15,6 +15,32 @@ build (`YYYYMMDD.HHMM`); a `-rN` suffix marks the same Android image with new Wi
 
 ## [Unreleased]
 
+## [20261129.1648] - 2026-11-29
+
+### Added
+
+- Google WebView (also Beta, Dev and Canary) can be chosen as the WebView implementation, in both
+  the GApps and the NoGApps package
+  ([issue 3](https://github.com/Ognisty321/WSA-AOSP/issues/3)). Install it, from the Play Store or
+  with `adb install`, and pick it in Android's developer options under "WebView implementation".
+  It needs Google's release signature, a version that is not older than the WebView of the image
+  (145) and one APK with both x86_64 and x86 libraries, which is what the Play Store delivers. The
+  WebView of the image stays the default and comes back when the chosen one is disabled or
+  uninstalled.
+
+### Changed
+
+- The kernel is Linux 6.18.65 instead of 6.18.33, without root and with every kind of root. It is
+  the newest stable release that Android's kernel for Android 17 has (`android17-6.18-lts`), 32
+  stable updates with their bug and security fixes further than before.
+
+### Fixed
+
+- After long or heavy use, 32-bit apps no longer stop starting and installing apps no longer hangs:
+  once Android had used up 65,535 process and thread numbers since it started, every new 32-bit
+  process hung. That also stopped web pages inside apps, whose WebView renderer is 32-bit. The
+  numbers now start over at 32,768, as on a phone. Until you update, restarting WSA helps.
+
 ## [20261124.2016] - 2026-11-24
 
 ### Changed
@@ -386,6 +412,7 @@ off from elsewhere, the stand-by machine too, the dot shows until it is off.
 First build on GitHub. What it contains is in the [README](README.md#whats-inside).
 
 [Unreleased]: https://github.com/Ognisty321/WSA-AOSP/releases
+[20261129.1648]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261129.1648
 [20261124.2016]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261124.2016
 [20261121.1938]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261121.1938
 [20261116.1125]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261116.1125
