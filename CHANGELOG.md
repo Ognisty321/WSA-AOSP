@@ -15,6 +15,76 @@ build (`YYYYMMDD.HHMM`); a `-rN` suffix marks the same Android image with new Wi
 
 ## [Unreleased]
 
+## [20261207.1631] - 2026-12-07
+
+### Added
+
+- TalkBack, the screen reader of WSA 2407 (Ctrl+Win+T, or start Narrator): it was missing from the
+  image. It reads with the voices of Windows.
+- With Google apps: backup to the Google account can be turned on in Settings (off by default).
+  Apps found no backup service before.
+- With Google apps: Google's password and passkey services are the default ones, also after an
+  update if nothing else was chosen.
+
+### Changed
+
+- The kernel is Linux 6.18.66 instead of 6.18.65, without root and with every kind of root. It is
+  the newest release of Android's kernel for Android 17 (`android17-6.18-lts`, 2 December), with
+  1,045 bug and security fixes since the last one.
+- The root variants come with the newest versions: KernelSU 32751 (manager v3.3.1-71) and
+  KernelSU-Next 33760 (manager v3.4.2-405). SuSFS v2.4.0 in them and in SukiSU-Nova is at its
+  state of 4 December: hidden paths are hidden from every isolated process, and SELinux hiding
+  no longer takes a legitimate type for a hidden one. SukiSU-Nova v3.0.0, Magisk v31.1, Kitsune
+  Mask and Magisk Alpha have no newer release.
+
+### Fixed
+
+- Browsers for ARM64 based on recent Chromium draw pages: Microsoft Edge opened, but every page
+  stayed blank. The processes of an app zygote of an ARM64 app all died, and the failing start of
+  one held up the start of every other app for up to a minute. Their own seccomp sandbox, whose
+  rules are written for an ARM64 kernel, no longer ends ARM64 processes either.
+- ARM64 apps that compile code as they run (browsers such as Firefox) no longer crash when they free
+  or change that code at the wrong moment. There were two causes, one in this project
+  and one in Google's translator.
+- The first sandboxed process of an app with an app zygote (tabs of browsers) is no longer killed at
+  times when another process of the app starts at the same moment, a bug of Android 17 itself.
+- Windows Subsystem for Android could hang for good at the first start, or after a change of the
+  Windows language, on PCs with few processor threads: no app started and it could not be turned
+  off (with 2 threads 2 hangs out of 2 starts, now none).
+- Regular expressions of native code match characters outside ASCII (Polish, Japanese and others),
+  as on phones.
+- With Google apps: the certificate for updates of the emoji fonts, without which all were
+  rejected, is in the image, and Google Play services may detect the activity.
+- With Google apps: apps that ask Google Play services for the location get one. Play services had
+  no location permission, so they never gave any (they now have the permissions they have on
+  phones).
+- The Files app opens the internal storage with the Windows folders, as in WSA 2407, instead of
+  Downloads.
+- ARM64 apps that ask Android for the Java environment of a thread without a place to put it
+  (Alipay and others) get an error back instead of crashing.
+- ARM64 apps and games built with Mono no longer abort at the first signal they handle: their
+  signal handlers get the floating point registers, as on phones.
+- ARM64 apps that look into Android's linker by its file (ByteHook, used by Blue Archive and
+  other ByteDance SDKs) find the ARM64 linker instead of the x86_64 one.
+- 32-bit ARM apps see an ARM processor in `/proc/cpuinfo` again, so Unity games that check it start.
+  Android 17 had dropped what showed it to them.
+- Without Google apps no app is offered a geocoder (addresses from coordinates) that cannot answer:
+  the one of WSA 2407 fails every request, as its Microsoft service no longer answers. Apps now
+  use their own way, as on Android without Google. With Google apps the geocoder of Google Play
+  services works as before.
+- The window of keyboard and mouse as a pad looks right on large and ultrawide monitors: the pad
+  stops growing once it is large enough (on 3440 x 1440 it was 1500 pixels wide, now 800), and the
+  keys stand next to it instead of at the edges of the window. The lines from the keys to the
+  buttons are visible on the white pad in the dark theme and on the dark pads in the light theme.
+
+### Security
+
+- Android security fixes of December 2026 (security patch level 2026-12-01): the 22 changes
+  Google published for Android 17 on 1 December, in the system server (rollbacks, windows,
+  shared libraries, face unlock), media decoders and extractors, input, Wi-Fi Aware, cell
+  broadcasts, the media provider, APEX and DSU. The two NFC fixes do not concern WSA, which has
+  no NFC.
+
 ## [20261129.1648] - 2026-11-29
 
 ### Added
@@ -412,6 +482,7 @@ off from elsewhere, the stand-by machine too, the dot shows until it is off.
 First build on GitHub. What it contains is in the [README](README.md#whats-inside).
 
 [Unreleased]: https://github.com/Ognisty321/WSA-AOSP/releases
+[20261207.1631]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261207.1631
 [20261129.1648]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261129.1648
 [20261124.2016]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261124.2016
 [20261121.1938]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261121.1938
