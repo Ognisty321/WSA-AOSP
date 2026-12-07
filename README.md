@@ -295,6 +295,46 @@ another copyleft license:
 
 </details>
 
+## Related projects
+
+Other people work on the same problem in their own ways. These are separate projects: we do not
+test or support them.
+
+Newer Android on Microsoft's WSA host:
+
+- [wesmar/wsa-next](https://github.com/wesmar/wsa-next): Android 15 built from AOSP, with Google
+  Play, Linux 6.18 and an installer; also builds for Windows 10 and ARM64.
+- [likemusic/WSA-Reborn](https://github.com/likemusic/WSA-Reborn): Android 14 to 17 and
+  LineageOS 21 built from source with documented patches, with its own guest side of the host
+  channels; no prebuilt images.
+- [JasonHuang79/WSA-AOSP16](https://github.com/JasonHuang79/WSA-AOSP16): Android 16 made by
+  patching prebuilt images, with GApps 16.
+
+Android apps on the desktop without Microsoft's host:
+
+- [thisisthepy/desktop-subsystem-for-android](https://github.com/thisisthepy/desktop-subsystem-for-android):
+  an open-source host and VM for Windows that shows Android apps as desktop windows.
+- [SrLeCuack/SurfaceDual](https://github.com/SrLeCuack/SurfaceDual): Android 17 with Google Play
+  in Hyper-V on Snapdragon X tablets such as the Surface Pro 11.
+- [RoutineMiku/apkstart](https://github.com/RoutineMiku/apkstart): APKs as Windows apps with their
+  own windows and desktop icons, on a QEMU-based Android emulator.
+- [harkhowalia-1/MacSubsystemForAndroid](https://github.com/harkhowalia-1/MacSubsystemForAndroid):
+  the same idea for Macs with Apple silicon, each app with its own window and Dock icon.
+
+Builds and tools for Microsoft's WSA (Android 13):
+
+- [MustardChef/WSABuilds](https://github.com/MustardChef/WSABuilds): builds of WSA 2407 with
+  Google Play and root.
+- [LSPosed/MagiskOnWSALocal](https://github.com/LSPosed/MagiskOnWSALocal): scripts to build WSA
+  with Google Play and Magisk yourself.
+- [wesmar/WSAPatch](https://github.com/wesmar/WSAPatch): a fix for WSA crashing seconds after
+  start on Windows 11 25H2 and 26H1.
+- [cinit/WSAPatch](https://github.com/cinit/WSAPatch): WSA on Windows 10.
+- [WSA-Community/WSA-Linux-Kernel](https://github.com/WSA-Community/WSA-Linux-Kernel): the source
+  of Microsoft's WSA kernels.
+- [Will0wn/WSALoader](https://github.com/Will0wn/WSALoader): a mod loader for WSA, with
+  WSASmartTV for using WSA like an Android TV.
+
 ## Credits
 
 - Microsoft for WSA.
