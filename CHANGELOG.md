@@ -15,6 +15,43 @@ build (`YYYYMMDD.HHMM`); a `-rN` suffix marks the same Android image with new Wi
 
 ## [Unreleased]
 
+## [20261209.1908] - 2026-12-09
+
+### Changed
+
+- The kernel is Linux 6.18.67 instead of 6.18.66, without root and with every kind of root. It is
+  the newest release of Android's kernel for Android 17 (`android17-6.18-lts`, 7 December), with
+  759 bug and security fixes since the last one, among them use-after-free fixes in FUSE and
+  virtiofs, which carry the Windows folders and the media storage of Android.
+
+### Fixed
+
+- Root with SuSFS (SukiSU-Nova, KernelSU and KernelSU-Next with SuSFS): the kernel no longer keeps
+  a piece of its memory for every program that a shell, a module or a service starts. After 7
+  hours of use about 5,700 of them were left over, and scripts that run commands all the time
+  made the number grow without end. SuSFS fixed the same mistake for KernelSU on 8 December; this
+  build has the fix in all three.
+- Games that cannot change their size (most Unity games: Bloons TD 6, Hill Climb Racing 3, Pixel
+  Gun 3D) fill a maximized window and full screen (F11), keeping their aspect ratio. They stayed
+  at the size they started with in the middle of black bars, e.g. 1280×720 in a 3424×1361 window.
+- Mouse, touch and pen input comes from the touch screen device instead of "no device", so apps
+  that ignore input without a device take the clicks: WhatsApp Business ignored them while
+  registering.
+- ARM64 apps that call the functions of their window directly no longer crash. Video players that
+  manage the buffers of their window do that: Douyin 41.2 caught such a crash in the background,
+  and users of Douyin 41.4 saw its video stop on the first frame.
+- ARM64 apps see one linker in their memory map, the ARM64 one, under the path it has on a phone.
+  Security SDKs that read it (`libmsaoaidsec.so`, in HoYoLAB CN and Qidian) crashed at start when
+  the map and the file disagreed.
+- Apps with only ARM code that declare `multiArch` and target Android 15 or newer install again;
+  Android rejected them.
+- Apps that use OpenGL ES without ANGLE (Cocos Creator 3 games, Rocket League Sideswipe) get ASTC
+  textures; they had only ETC and showed missing textures or refused to start.
+- Fences and semaphores of a Vulkan app minimized for more than 5 seconds are no longer lost, and
+  a fence that timed out is no longer reused while the GPU can still signal it, which could close
+  WsaClient. A Vulkan window takes about 19 MiB less memory per image at 3440×1440.
+- An ANGLE crash with an empty command buffer when an image changes layout (fix from ANGLE).
+
 ## [20261207.1631] - 2026-12-07
 
 ### Added
@@ -482,6 +519,7 @@ off from elsewhere, the stand-by machine too, the dot shows until it is off.
 First build on GitHub. What it contains is in the [README](README.md#whats-inside).
 
 [Unreleased]: https://github.com/Ognisty321/WSA-AOSP/releases
+[20261209.1908]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261209.1908
 [20261207.1631]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261207.1631
 [20261129.1648]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261129.1648
 [20261124.2016]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261124.2016
