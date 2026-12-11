@@ -15,6 +15,21 @@ build (`YYYYMMDD.HHMM`); a `-rN` suffix marks the same Android image with new Wi
 
 ## [Unreleased]
 
+## [20261211.0109] - 2026-12-11
+
+### Fixed
+
+- Apps that set up their threads by the number of processors no longer fail on PCs with 16 or
+  more logical processors. Apps now see at most 8, as on a phone, and still run on all of them;
+  games and other native code see the real number. Hago closed at its start on such PCs.
+- An app that asks the graphics driver whether the graphics device was reset
+  (`glGetGraphicsResetStatus`) now gets the answer "no". The first answer was a random number,
+  which an app can take for a lost device and build its renderer again. Another port reported
+  this as Firefox flashing on its first page; Firefox 162 on this port did not show it.
+- ARM64 apps whose protection library calls a function of Android's native bridge library by
+  its address no longer close at that call. Another port reported this for WePlay; WePlay 6.6.4
+  started on this port before the fix as well.
+
 ## [20261209.1908] - 2026-12-09
 
 ### Changed
@@ -519,6 +534,7 @@ off from elsewhere, the stand-by machine too, the dot shows until it is off.
 First build on GitHub. What it contains is in the [README](README.md#whats-inside).
 
 [Unreleased]: https://github.com/Ognisty321/WSA-AOSP/releases
+[20261211.0109]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261211.0109
 [20261209.1908]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261209.1908
 [20261207.1631]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261207.1631
 [20261129.1648]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261129.1648
