@@ -31,8 +31,9 @@ build (`YYYYMMDD.HHMM`); a `-rN` suffix marks the same Android image with new Wi
 ### Improved
 
 - The first start, and the first one after an update, is faster: Android no longer unpacks its
-  modules to the disk then. On a PC with a busy processor it took 46 to 54 seconds instead of 80
-  to more than 120. Android's data are 467 MB smaller, the download is 190 MB larger.
+  modules to the disk then. On the same PC, with its processor equally busy both times, the first
+  start took 80 to more than 120 seconds before the change and takes 46 to 54 seconds now.
+  Android's data are 467 MB smaller, the download is 190 MB larger.
 - When Windows shares no folder with Android, the Android log now says so and what to turn on. It
   had two errors, "Mount virtiofs failed ... Invalid argument", which looked like a fault. The
   README has a new section about sharing Windows folders.
