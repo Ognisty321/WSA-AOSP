@@ -15,6 +15,59 @@ build (`YYYYMMDD.HHMM`); a `-rN` suffix marks the same Android image with new Wi
 
 ## [Unreleased]
 
+## [20261223.2358] - 2026-12-24
+
+### Changed
+
+- Android 17 QPR2, Google's second quarterly release of Android 17 (`android17-qpr2-release`,
+  SDK 37.2), instead of the first Android 17 release. The security patch level is 5 December 2026.
+  One line of the fix for CVE-2026-59054 that is missing in Google's branch is added.
+- The kernel is Linux 6.18.70 instead of 6.18.67, without root and with every kind of root.
+- The root variants come with the newest versions: KernelSU 32777 (manager v3.3.2) and
+  KernelSU-Next 33768 (manager v3.4.2-413), and SuSFS v2.4.0 of 18 December in them and in
+  SukiSU-Nova. SukiSU-Nova v3.0.0, Magisk v31.1, Kitsune Mask and Magisk Alpha have no newer
+  release.
+
+### Improved
+
+- The first start, and the first one after an update, is faster: Android no longer unpacks its
+  modules to the disk then. On a PC with a busy processor it took 46 to 54 seconds instead of 80
+  to more than 120. Android's data are 467 MB smaller, the download is 190 MB larger.
+- When Windows shares no folder with Android, the Android log now says so and what to turn on. It
+  had two errors, "Mount virtiofs failed ... Invalid argument", which looked like a fault. The
+  README has a new section about sharing Windows folders.
+
+### Fixed
+
+- Android on a slow PC is no longer turned off before it has finished starting. WSA gives it two
+  minutes, then turns it off and begins again, which on a slow processor or a hard disk never
+  ends. WSA Tray now gives a slow start up to 15 minutes. Another port had reports of
+  this, one from a PC with a Core i5 of 2012. Without WSA Tray, see "Android never finishes
+  starting" in the README.
+- WSA no longer closes a second after its start on PCs where Windows refuses to run Microsoft's
+  crash report helper in efficiency mode (`WsaClient.exe`, 0xc0000409 in `ucrtbase.dll`). Another
+  port reported this and found the reason.
+- HEVC videos no longer fail when you skip to another place in them. Players showed an error or
+  started the video again at almost every skip. After a skip, AV1 videos had wrong times and MPEG-2
+  videos one picture from before it.
+- A video can move to another part of an app while it plays, for example to full screen, without
+  starting again. Android 17 refused that for every hardware decoder of WSA, and the app got an
+  error.
+- Closing an MPEG-2 video could stop all video in Android until WSA was restarted, about once in 500
+  times. The Windows decoder waited for itself.
+- A video that changes its size while it plays, as streams do when they adapt to the connection, no
+  longer stops for good at the change. It happened when the processor was busy: 5 of 15 tries in a
+  test with a loaded processor. The fault is in Microsoft's video decoders for Android, which have
+  been like this since the first WSA.
+- Screen sharing: the question whether an app may record the screen now appears in the app's
+  window. The window only went dark, so Gemini, screen recorders and video calls could not start
+  a capture.
+- ARM apps that keep their native libraries inside the APK (`extractNativeLibs="false"`) find them
+  again when they look for them on their own, as many React Native apps do. Another port reported
+  this for Memrise.
+- An ARM app no longer closes when it replaces the handler of a signal that a library outside its
+  ARM code had set up in its own way. Another port reported this for Blockman GO.
+
 ## [20261211.0109] - 2026-12-11
 
 ### Fixed
@@ -534,6 +587,7 @@ off from elsewhere, the stand-by machine too, the dot shows until it is off.
 First build on GitHub. What it contains is in the [README](README.md#whats-inside).
 
 [Unreleased]: https://github.com/Ognisty321/WSA-AOSP/releases
+[20261223.2358]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261223.2358
 [20261211.0109]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261211.0109
 [20261209.1908]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261209.1908
 [20261207.1631]: https://github.com/Ognisty321/WSA-AOSP/releases/tag/20261207.1631

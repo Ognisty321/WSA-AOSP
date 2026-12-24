@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Ognisty321/WSA-AOSP/releases"><img src="https://img.shields.io/github/v/release/Ognisty321/WSA-AOSP?include_prereleases&display_name=release&label=latest&color=3DDC84&cacheSeconds=3600" alt="Latest build"></a>
+  <a href="https://github.com/Ognisty321/WSA-AOSP/releases"><img src="https://img.shields.io/github/v/release/Ognisty321/WSA-AOSP?display_name=release&label=latest&color=3DDC84&cacheSeconds=3600" alt="Latest build"></a>
   <a href="https://github.com/Ognisty321/WSA-AOSP/releases"><img src="https://img.shields.io/github/downloads/Ognisty321/WSA-AOSP/total?color=6CA6E8&cacheSeconds=86400" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Android-17-3DDC84" alt="Android 17">
   <img src="https://img.shields.io/badge/Linux-6.18-6CA6E8" alt="Linux 6.18">
@@ -20,7 +20,7 @@
 </p>
 
 > [!WARNING]
-> Unofficial test builds. Not affiliated with, endorsed or supported by Microsoft or Google.
+> Unofficial builds. Not affiliated with, endorsed or supported by Microsoft or Google.
 
 Microsoft ended support for Windows Subsystem for Android on March 5, 2025. Its last version,
 WSA 2407, runs Android 13. WSA-AOSP keeps Microsoft's Windows side of WSA (Android apps in their
@@ -33,7 +33,7 @@ partition, and replaces Android, the kernel and the graphics libraries with buil
 
 ## What's inside
 
-- **Android 17** built from AOSP (`android-17.0.0_r1`, build `CP2A.260605.016`): a `user` build
+- **Android 17 QPR2** built from AOSP (`android17-qpr2-release`, build `CP4A.261205.010`): a `user` build
   signed with its own keys, SELinux enforcing, with the fixes of the Android security bulletins
   (each release names its patch level).
 - **Linux 6.18** from the Android Common Kernel instead of Microsoft's 5.15, and the root you
@@ -111,7 +111,7 @@ so you can put one in, change it or take it out at any time, and your apps and d
 - Windows 11, 64-bit (x64).
 - 8 GB of RAM or more (16 GB recommended).
 - CPU virtualization turned on in the BIOS/UEFI (Intel VT-x or AMD-V).
-- About 2.7 GB for the extracted build, plus room for your Android apps and data.
+- About 3.5 GB for the extracted build, plus room for your Android apps and data.
 - No WSA from the Microsoft Store: uninstall it first. A WSA in developer mode (for example from
   WSABuilds) is replaced: its Android data is backed up, and its folder stays where it is.
 
@@ -157,6 +157,35 @@ previous WSA had a root, `Run.bat -KeepData` puts the same root into the new fol
 2. Get [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
 3. Start any Android app, then run `adb connect 127.0.0.1:58526` and allow debugging in the
    Android window the first time.
+
+## Windows folders in Android
+
+1. Turn on **WSA Settings > Advanced settings > Share user folders**. It shares your user profile
+   folder (`C:\Users\<you>`); **Change folder** there picks another one, also on another drive.
+2. Restart the Subsystem (**Restart** in the tray menu). Android gets the folder only when it
+   starts, so without a restart nothing changes.
+
+Android apps find the folder as `Windows` in the internal storage (`/sdcard/Windows`). WSA shares
+one folder and does not follow links in it. If Windows keeps your Downloads or Documents somewhere
+else, for example in `D:\Users\Downloads`, they are not in the profile folder: choose `D:\Users`
+with **Change folder**.
+
+## Android never finishes starting
+
+WSA turns Android off when it has not started within two minutes, then tries again. WSA Tray gives
+a slow PC up to 15 minutes, so keep it running until the first start is over. If you do not use
+WSA Tray, turn WSA off and let it wait yourself, in PowerShell:
+
+```powershell
+Set-ItemProperty HKCU:\Software\Microsoft\WSA KGDBEnabled 1 -Type DWord
+```
+
+Once Android runs, take the value away again. While it is there, WSA does not restart an Android
+that hangs:
+
+```powershell
+Remove-ItemProperty HKCU:\Software\Microsoft\WSA KGDBEnabled
+```
 
 ## Google Play
 
@@ -278,7 +307,7 @@ another copyleft license:
 
 | Part | Comes from | License |
 |---|---|---|
-| Windows host, initrd, vendor partition, Microsoft's Android apps | WSA 2407.40000.4.0 | Microsoft, proprietary |
+| Windows host, initrd, vendor partition (with one fix in the video decoders), Microsoft's Android apps | WSA 2407.40000.4.0 | Microsoft, proprietary |
 | `dxil.dll` | Windows SDK | Microsoft, proprietary |
 | Android 17 system | AOSP | Apache 2.0 and others (Android Settings > About > Legal information) |
 | Linux kernel, kernel part of the root | Android Common Kernel, SukiSU-Nova, KernelSU, KernelSU-Next | GPL-2.0 |
